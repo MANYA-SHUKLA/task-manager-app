@@ -29,7 +29,7 @@ const Dashboard = () => {
   const fetchTasks = async () => {
     try {
       setLoading(true);
-      const res = await axios.get('/api/tasks');
+      const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/tasks`);
       
       // Ensure data is an array
       if (Array.isArray(res.data)) {
@@ -50,7 +50,7 @@ const Dashboard = () => {
 
   const addTask = async (task) => {
     try {
-      const res = await axios.post('/api/tasks', task);
+      const res = await axios.post(`${process.env.REACT_APP_API_URL}/api/tasks`, task);
       setTasks([res.data, ...tasks]);
     } catch (error) {
       console.error('Error adding task:', error);
@@ -60,7 +60,7 @@ const Dashboard = () => {
 
   const updateTask = async (task) => {
     try {
-      const res = await axios.put(`/api/tasks/${task._id}`, task);
+      const res = await axios.put(`${process.env.REACT_APP_API_URL}/api/tasks/${task._id}`, task);
       setTasks(tasks.map(t => t._id === res.data._id ? res.data : t));
       setEditingTask(null);
     } catch (error) {
@@ -71,7 +71,7 @@ const Dashboard = () => {
 
   const deleteTask = async (id) => {
     try {
-      await axios.delete(`/api/tasks/${id}`);
+      const res = await axios.delete(`${process.env.REACT_APP_API_URL}/api/tasks/${id}`);
       setTasks(tasks.filter(task => task._id !== id));
     } catch (error) {
       console.error('Error deleting task:', error);

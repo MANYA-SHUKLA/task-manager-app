@@ -32,7 +32,7 @@ export const AuthProvider = ({ children }) => {
 
   const fetchUser = async () => {
     try {
-      const res = await axios.get('/api/auth/profile');
+      const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/auth/profile`);
       setUser(res.data);
     } catch (error) {
       console.error('Error fetching user profile:', error);
@@ -60,7 +60,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (name, email, password) => {
     try {
-      const res = await axios.post('/api/auth/register', { name, email, password });
+      const res = await axios.post(`${process.env.REACT_APP_API_URL}/api/auth/register`, { name, email, password });
       
       if (res.data.token) {
         localStorage.setItem('token', res.data.token);
@@ -84,7 +84,7 @@ export const AuthProvider = ({ children }) => {
   if (!token) return false;
   
   try {
-    const res = await axios.get('/api/auth/profile');
+    const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/auth/profile`);
     return res.status === 200;
   } catch (error) {
     console.error('Token validation failed:', error);

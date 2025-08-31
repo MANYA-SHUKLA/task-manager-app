@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import TaskForm from './TaskForm';
 import TaskList from './TaskList';
-import './Dashboard.css'; // We'll create this CSS file
+import './Dashboard.css'; 
 
 const Dashboard = () => {
   const [tasks, setTasks] = useState([]);
@@ -16,7 +16,7 @@ const Dashboard = () => {
   }, []);
 
   useEffect(() => {
-    // Update stats whenever tasks change
+    
     const completed = tasks.filter(task => task.status === 'completed').length;
     const pending = tasks.filter(task => task.status === 'pending').length;
     setStats({
@@ -31,7 +31,6 @@ const Dashboard = () => {
       setLoading(true);
       const res = await axios.get(`${process.env.REACT_APP_API_URL}/api/tasks`);
       
-      // Ensure data is an array
       if (Array.isArray(res.data)) {
         setTasks(res.data);
       } else {
@@ -117,7 +116,7 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard">
-      {/* Animated background elements */}
+   
       <div className="dashboard-background">
         <div className="bg-circle circle-1"></div>
         <div className="bg-circle circle-2"></div>
@@ -125,7 +124,7 @@ const Dashboard = () => {
       </div>
 
       <div className="container">
-        {/* Header Section */}
+      
         <div className="dashboard-header">
           <div className="header-content">
             <h1 className="dashboard-title">
@@ -135,7 +134,7 @@ const Dashboard = () => {
             <p className="dashboard-subtitle">Manage your productivity journey</p>
           </div>
           
-          {/* Stats Cards */}
+       
           <div className="stats-container">
             <div className="stat-card">
               <div className="stat-icon total">📊</div>
@@ -163,7 +162,6 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Task Form */}
         <TaskForm 
           addTask={addTask} 
           editingTask={editingTask}
@@ -171,7 +169,7 @@ const Dashboard = () => {
           setEditingTask={setEditingTask}
         />
 
-        {/* Task List */}
+    
         {tasks.length > 0 ? (
           <TaskList 
             tasks={tasks} 

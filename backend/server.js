@@ -21,6 +21,10 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/tasks', require('./routes/tasks'));
 
 const PORT = process.env.PORT || 10000;
+app.get('/', (req, res) => {
+  res.send('Task Manager App is running!');
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
